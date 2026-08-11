@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "source": "flaggems-review-l3-annotation/SKILL.md §四象限判定规则 (2026-08-11)",
+  "note": "Data contract, not a code dependency. The l3-annotation skill owns these judgements; this file is a snapshot so the autofix pipeline does not import it in-process. Re-snapshot when the taxonomy changes and record it in the autofix HANDOFF, never by editing the l3 task's files. 2026-08-11: added contributor_process, framework_api_version, generated_artifact_sync, hardware_backend_matrix, readability_control_flow -- present in bulk-2026-08-06/l3-annotation-84-samples.csv but absent here, so they were resolving to 'unknown' and being silently downgraded to proposal. All five are annotated needs_expert=no / verifiable=no, i.e. human_non_expert. 2026-08-11 (cross-quadrant): the 84-case annotation shows an L2 label does NOT determine the quadrant -- 11 labels appear in more than one. 'quadrant' here is the observed majority and is informational; 'cross_quadrant' is the operative flag and blocks auto-apply. A per-case human annotation always wins over this snapshot.",
+  "verifiable_means": "can be automatically FIXED, not merely detected. ci_failure_flakiness_repro and commits_rebase_history are detectable but not fixable, hence not automatable.",
+  "quadrants": {
+    "automatable": "not expert + fixable -> pipeline may auto-apply",
+    "needs_operator_expert": "expert judgement required -> never auto-apply",
+    "human_non_expert": "human but no operator knowledge (CI debug, readability, process)"
+  },
+  "reference_distribution": {
+    "sample_size": 80,
+    "automatable": 41,
+    "needs_operator_expert": 25,
+    "human_non_expert": 14
+  },
+  "l2": {
+    "algorithm_logic": {
+      "quadrant": "needs_operator_expert",
+      "cn": "算法逻辑",
+      "observed": {
+        "needs_operator_expert": 2
+      }
+    },
+    "algorithmic_complexity": {
+      "quadrant": "needs_operator_expert",
+      "cn": "算法复杂度",
+      "observed": {
+        "needs_operator_expert": 1
+      }
+    },
+    "api_contract_behavior": {
+      "quadrant": "automatable",
+      "cn": "API语义",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:2, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 2,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "benchmark_regression_evidence": {
+      "quadrant": "needs_operator_expert",
+      "cn": "性能数据",
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:1, needs_operator_expert:2); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "ambiguous": true,
+      "observed": {
+        "automatable": 1,
+        "needs_operator_expert": 2
+      },
+      "cross_quadrant": true
+    },
+    "boundary_edge_case": {
+      "quadrant": "needs_operator_expert",
+      "cn": "边界测试",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:1, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 1,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "build_import_dependency": {
+      "quadrant": "automatable",
+      "cn": "模块组织",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 1
+      }
+    },
+    "case_design_parameterization": {
+      "quadrant": "automatable",
+      "cn": "测试设计",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:3, needs_operator_expert:2); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 3,
+        "needs_operator_expert": 2
+      },
+      "cross_quadrant": true
+    },
+    "ci_failure_flakiness_repro": {
+      "quadrant": "human_non_expert",
+      "cn": "CI失败",
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (human_non_expert:4, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "ambiguous": true,
+      "observed": {
+        "human_non_expert": 4,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "codegen_template_consistency": {
+      "quadrant": "automatable",
+      "cn": "代码生成",
+      "observed": {
+        "automatable": 1
+      }
+    },
+    "commits_rebase_history": {
+      "quadrant": "human_non_expert",
+      "cn": "提交历史",
+      "ambiguity": "conflicts are detectable but semantic resolution is human work",
+      "observed": {
+        "human_non_expert": 5
+      }
+    },
+    "contributor_process": {
+      "quadrant": "human_non_expert",
+      "cn": "贡献者流程",
+      "observed": {
+        "human_non_expert": 3
+      }
+    },
+    "dead_code_debug_artifact": {
+      "quadrant": "automatable",
+      "cn": "死代码",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 3
+      }
+    },
+    "dispatch_backend_chip": {
+      "quadrant": "automatable",
+      "cn": "跨后端兼容",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:2, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 2,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "documentation_comments": {
+      "quadrant": "human_non_expert",
+      "cn": "文档规范",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:1, human_non_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 1,
+        "human_non_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "duplication_reuse": {
+      "quadrant": "automatable",
+      "cn": "代码复用",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:4, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 4,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "fallback_unsupported_input": {
+      "quadrant": "needs_operator_expert",
+      "cn": "回退语义",
+      "observed": {
+        "needs_operator_expert": 1
+      }
+    },
+    "followup_defer_scope": {
+      "quadrant": "automatable",
+      "cn": "后续任务",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 1
+      }
+    },
+    "framework_api_version": {
+      "quadrant": "human_non_expert",
+      "cn": "框架/API 版本",
+      "observed": {
+        "human_non_expert": 1
+      }
+    },
+    "generated_artifact_sync": {
+      "quadrant": "human_non_expert",
+      "cn": "生成物同步",
+      "observed": {
+        "human_non_expert": 1
+      }
+    },
+    "hardware_backend_matrix": {
+      "quadrant": "human_non_expert",
+      "cn": "后端矩阵/CI 触发",
+      "observed": {
+        "human_non_expert": 1
+      }
+    },
+    "launch_config_parallelism": {
+      "quadrant": "needs_operator_expert",
+      "cn": "启动配置",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:1, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 1,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "memory_access_locality": {
+      "quadrant": "needs_operator_expert",
+      "cn": "内存访问",
+      "observed": {
+        "needs_operator_expert": 1
+      }
+    },
+    "memory_safety_lifetime": {
+      "quadrant": "automatable",
+      "cn": "内存安全",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 1
+      }
+    },
+    "metadata_dependency_lock": {
+      "quadrant": "automatable",
+      "cn": "版本元数据",
+      "ambiguous": true,
+      "ambiguity": "metadata consistency is automatable; content quality is not",
+      "observed": {
+        "automatable": 2
+      }
+    },
+    "missing_test_coverage": {
+      "quadrant": "automatable",
+      "cn": "测试覆盖",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:4, needs_operator_expert:1); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 4,
+        "needs_operator_expert": 1
+      },
+      "cross_quadrant": true
+    },
+    "naming_style_format": {
+      "quadrant": "automatable",
+      "cn": "命名规范",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 5
+      }
+    },
+    "numerical_dtype_precision": {
+      "quadrant": "needs_operator_expert",
+      "cn": "数值精度",
+      "observed": {
+        "needs_operator_expert": 2
+      }
+    },
+    "operator_registration_discovery": {
+      "quadrant": "automatable",
+      "cn": "算子注册",
+      "ambiguous": true,
+      "ambiguity": "observed in more than one quadrant in the 84-case annotation (automatable:3, needs_operator_expert:2); the label alone cannot decide, so a case without its own annotation is never auto-applied",
+      "observed": {
+        "automatable": 3,
+        "needs_operator_expert": 2
+      },
+      "cross_quadrant": true
+    },
+    "oracle_tolerance_reference": {
+      "quadrant": "needs_operator_expert",
+      "cn": "测试基线",
+      "observed": {
+        "needs_operator_expert": 3
+      }
+    },
+    "process_workflow": {
+      "quadrant": "human_non_expert",
+      "cn": "流程规范"
+    },
+    "readability_control_flow": {
+      "quadrant": "human_non_expert",
+      "cn": "可读性-控制流",
+      "observed": {
+        "human_non_expert": 2
+      }
+    },
+    "readability_structure": {
+      "quadrant": "human_non_expert",
+      "cn": "可读性"
+    },
+    "redundant_compute_transfer": {
+      "quadrant": "needs_operator_expert",
+      "cn": "冗余计算",
+      "observed": {
+        "needs_operator_expert": 1
+      }
+    },
+    "resource_pressure_occupancy": {
+      "quadrant": "needs_operator_expert",
+      "cn": "资源压力",
+      "observed": {
+        "needs_operator_expert": 1
+      }
+    },
+    "scope_unrelated_change": {
+      "quadrant": "automatable",
+      "cn": "无关改动",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 3
+      }
+    },
+    "shape_stride_layout": {
+      "quadrant": "automatable",
+      "cn": "张量布局",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 1
+      }
+    },
+    "validation_error_handling": {
+      "quadrant": "automatable",
+      "cn": "输入验证",
+      "automation_rate": 1.0,
+      "observed": {
+        "automatable": 1
+      }
+    }
+  }
+}
